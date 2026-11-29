@@ -1,0 +1,47 @@
+name: EventHub CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  frontend-check:
+    name: Frontend Lint & Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check frontend package
+        run: |
+          if [ -f frontend/package.json ]; then
+            cd frontend
+            npm ci
+            npm run lint --if-present
+            npm test --if-present
+            npm run build
+          else
+            echo "Frontend not scaffolded yet (scheduled for Sprint 2)."
+          fi
+
+  backend-check:
+    name: Backend Lint & Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check backend package
+        run: |
+          if [ -f backend/package.json ]; then
+            cd backend
+            npm ci
+            npm run lint --if-present
+            npm test --if-present
+          else
+            echo "Backend not scaffolded yet (scheduled for Sprint 2)."
+          fi

@@ -1,0 +1,51 @@
+Issue Type,Summary,Epic Name,Sprint,Priority,Labels,Description
+Epic,Planning Research & System Design,Planning Research & System Design,,High,M1,Sprint 1 deliverables: repo setup backlog ethics interviews wireframes ERD and REST API spec.
+Epic,Core Foundation Auth RBAC & Budget,Core Foundation Auth RBAC & Budget,,High,M2,Sprint 2 deliverables: DB schema bcrypt/httpOnly JWT auth RBAC and Budget & Expense module.
+Epic,Guest Management Invitations & RSVP,Guest Management Invitations & RSVP,,High,M3,Sprint 3 deliverables: CSV/Excel guest import Nodemailer invitations tokenised RSVP links and public RSVP page.
+Epic,QR Attendance & Offline Check-In,QR Attendance & Offline Check-In,,Highest,M4,Offline-capable QR check-in PoC spike (Sprint 2) and full IndexedDB queue sync engine Socket.io dashboard (Sprint 4).
+Epic,2D Floor Planning Vendors & Dashboard,2D Floor Planning Vendors & Dashboard,,High,M5,Sprint 5 deliverables: react-konva 2D floor planner vendor coordination read-only vendor link and role-aware dashboard.
+Epic,Post-Event Reporting Testing & Security,Post-Event Reporting Testing & Security,,High,M6,Sprint 6 deliverables: post-event analytics Postman integration tests E2E tests and security hardening.
+Epic,Deployment Evaluation & Final Delivery,Deployment Evaluation & Final Delivery,,High,M7,Sprint 7 deliverables: Vercel/Railway deployment realistic demo user evaluation vs baseline and final report.
+Epic,Cross-Cutting Academic & Process Tasks,Cross-Cutting Academic & Process Tasks,,Medium,academic,Literature review tester recruitment final report writing and weekly self-reviews.
+Epic,Stretch Goals,Stretch Goals,,Low,stretch,Out-of-MVP stretch goals: 3D floor-plan preview and AI forecasting (only if ahead in Week 26).
+Task,Finalise and submit 6CS007 Project Proposal,Planning Research & System Design,Sprint 1,High,size-M,Submit approved proposal with Use Case Diagram FDD and 30-week Scrum schedule.
+Task,Set up GitHub repository branching strategy and CI,Planning Research & System Design,Sprint 1,High,size-S,Initialise monorepo (frontend/ backend/ docs/) with main develop and feature/* branches.
+Task,Configure Jira Scrum board epics and WBS backlog,Planning Research & System Design,Sprint 1,High,size-S,Set up Jira Scrum board with 7 sprints epics and prioritised backlog.
+Task,Prepare ethics and informed consent forms,Planning Research & System Design,Sprint 1,High,size-S,Draft consent forms for problem validation interviews and user evaluation participants.
+Story,Conduct validation interviews and record spreadsheet baseline,Planning Research & System Design,Sprint 1,High,size-M,Interview Nepali corporate event organizers to document fragmented-tool challenges and baseline task times (Objective 1).
+Story,Design Figma wireframes for all roles and token links,Planning Research & System Design,Sprint 1,High,size-L,Create wireframes for Organizer/Admin Event Coordinator Finance Guest RSVP and Vendor views.
+Story,Design PostgreSQL Database ERD,Planning Research & System Design,Sprint 1,High,size-M,Design relational schema for users events budgets expenses guests invitations check-ins floor plans and vendors.
+Story,Write REST API specification and RBAC matrix,Planning Research & System Design,Sprint 1,High,size-M,Document all REST endpoints payloads status codes and role-based permissions.
+Task,Sprint 1 Review and Retrospective,Planning Research & System Design,Sprint 1,Medium,size-S,Demo M1 deliverables to supervisor and record retrospective notes.
+Task,Scaffold Next.js frontend and Express PostgreSQL backend,Core Foundation Auth RBAC & Budget,Sprint 2,High,size-S,Initialise Next.js with TailwindCSS and Node.js/Express API with PostgreSQL connection.
+Story,Implement authentication (bcrypt + short-lived httpOnly JWT) and RBAC,Core Foundation Auth RBAC & Budget,Sprint 2,Highest,size-L,Enforce role-based access control at the API layer for Organizer/Admin Event Coordinator and Finance.
+Story,Build Budget and Expense module (API UI and unit tests),Core Foundation Auth RBAC & Budget,Sprint 2,High,size-L,Implement budget allocation automatic categorisation variance alerts and unit tests.
+Story,Offline check-in spike: IndexedDB queue PoC,QR Attendance & Offline Check-In,Sprint 2,Highest,size-M,Build proof-of-concept IndexedDB queue to validate offline scan storage and sync early.
+Task,Sprint 2 Review and Retrospective,Core Foundation Auth RBAC & Budget,Sprint 2,Medium,size-S,Demo M2 increment to supervisor and record retrospective notes.
+Story,Build Guest Management CRUD and CSV/Excel import,Guest Management Invitations & RSVP,Sprint 3,High,size-M,Allow bulk guest upload from CSV/Excel with duplicate handling.
+Story,Implement personalised email invitations and tokenised RSVP links,Guest Management Invitations & RSVP,Sprint 3,High,size-M,Generate expiring login-free RSVP tokens with unit tests and send emails via Nodemailer.
+Story,Build public Guest RSVP page and status tracking,Guest Management Invitations & RSVP,Sprint 3,High,size-M,Allow guests to RSVP without login and update organizer guest status dashboard.
+Task,Sprint 3 Review and Retrospective,Guest Management Invitations & RSVP,Sprint 3,Medium,size-S,Demo M3 increment to supervisor and record retrospective notes.
+Story,Implement QR code generation and browser QR scanner (html5-qrcode),QR Attendance & Offline Check-In,Sprint 4,Highest,size-M,Generate unique guest QR codes and scan via mobile/tablet browser camera.
+Story,Build IndexedDB offline queue and automatic sync engine,QR Attendance & Offline Check-In,Sprint 4,Highest,size-L,Queue scans locally during network outages and push automatically when connectivity returns.
+Story,Implement conflict resolution and sync unit tests,QR Attendance & Offline Check-In,Sprint 4,High,size-M,Handle duplicate offline/online scans idempotently with automated unit tests.
+Story,Build live check-in dashboard with Socket.io,QR Attendance & Offline Check-In,Sprint 4,High,size-M,Stream real-time headcount and check-in updates to organizers.
+Task,Run simulated network-interruption-then-sync testing,QR Attendance & Offline Check-In,Sprint 4,Highest,size-M,Disable Wi-Fi during check-in on mobile/tablet and verify clean sync on reconnect (Objective 4).
+Task,Sprint 4 Review and Retrospective,QR Attendance & Offline Check-In,Sprint 4,Medium,size-S,Demo M4 increment to supervisor and record retrospective notes.
+Story,Build 2D drag-and-drop Floor Planner (react-konva),2D Floor Planning Vendors & Dashboard,Sprint 5,High,size-L,Allow organizers to arrange tables stages and seating on a 2D canvas and persist layout JSON.
+Story,Build Vendor Coordination module and read-only vendor link,2D Floor Planning Vendors & Dashboard,Sprint 5,High,size-M,Manage vendor contacts costs and tasks with a tokenised read-only view for vendors.
+Story,Build role-aware Dashboard,2D Floor Planning Vendors & Dashboard,Sprint 5,High,size-M,Display role-specific widgets and navigation for Organizer/Admin Event Coordinator and Finance.
+Task,Sprint 5 Review and Retrospective,2D Floor Planning Vendors & Dashboard,Sprint 5,Medium,size-S,Demo M5 increment to supervisor and record retrospective notes.
+Story,Build Post-Event Reporting module,Post-Event Reporting Testing & Security,Sprint 6,High,size-L,Generate attendance rate budget variance and cost-per-attendee reports.
+Task,Execute Postman API integration tests and E2E workflow tests,Post-Event Reporting Testing & Security,Sprint 6,High,size-M,Test all endpoints auth failures and full event lifecycle end to end.
+Task,Perform security review and hardening,Post-Event Reporting Testing & Security,Sprint 6,High,size-M,Verify API-level RBAC parameterised queries and ensure no exposed secrets.
+Story,Stretch goal: 3D floor-plan preview or AI forecasting (only if ahead),Stretch Goals,Sprint 6,Low,size-L,Attempt only during Week 26 contingency if core MVP is complete.
+Task,Sprint 6 Review and Retrospective,Post-Event Reporting Testing & Security,Sprint 6,Medium,size-S,Demo M6 integrated MVP to supervisor and record retrospective notes.
+Task,Deploy EventHub to Vercel and Railway/Render,Deployment Evaluation & Final Delivery,Sprint 7,High,size-M,Deploy production frontend backend and PostgreSQL database.
+Task,Run realistic corporate event demo and user evaluation sessions,Deployment Evaluation & Final Delivery,Sprint 7,Highest,size-L,Conduct usability and functional evaluation with recruited testers (Objectives 5-6).
+Task,Analyse evaluation metrics against Sprint 1 spreadsheet baseline,Deployment Evaluation & Final Delivery,Sprint 7,High,size-M,Compare task completion times and error rates against manual baseline.
+Task,Record demo video prepare presentation and submit final report,Deployment Evaluation & Final Delivery,Sprint 7,High,size-L,Complete final FYP deliverables for M7.
+Task,Draft full Literature Review,Cross-Cutting Academic & Process Tasks,Sprint 2,Medium,size-L,Expand initial sources into full critical Literature Review (Weeks 5-10).
+Task,Recruit beta testers via MeroEvent,Cross-Cutting Academic & Process Tasks,Sprint 5,Medium,size-M,Recruit mid-to-large Nepali organization testers for Sprint 7 evaluation (Weeks 19-24).
+Task,Write Final Project Report and compile sprint evidence,Cross-Cutting Academic & Process Tasks,Sprint 6,High,size-L,Document design implementation testing evaluation and Scrum artefacts (Weeks 22-30).
+Task,Weekly self-review (progress next tasks blockers),Cross-Cutting Academic & Process Tasks,Sprint 1,Medium,size-S,Maintain weekly self-review log across all 30 weeks.
