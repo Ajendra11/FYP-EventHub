@@ -36,7 +36,7 @@ export function ApiStatusBadge() {
   const labels: Record<StatusState, string> = {
     checking: "Checking API...",
     online: "Backend API Connected",
-    offline: "Backend API Offline (run backend on :5000)",
+    offline: "Backend API Offline (run backend on :5001)",
   };
 
   return (
