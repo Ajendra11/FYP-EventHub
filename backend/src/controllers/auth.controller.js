@@ -45,6 +45,7 @@ function sanitizeUser(row) {
   return {
     id: row.id,
     fullName: row.full_name,
+    organizationName: row.organization_name || '',
     email: row.email,
     role: row.role,
     permissions: getRolePermissions(row.role),
@@ -55,6 +56,7 @@ function sanitizeUser(row) {
 async function register(req, res, next) {
   try {
     const fullName = String(req.body?.fullName || '').trim();
+    const organizationName = String(req.body?.organizationName || '').trim();
     const email = String(req.body?.email || '').trim().toLowerCase();
     const password = String(req.body?.password || '');
     const role = req.body?.role ? String(req.body.role).trim().toUpperCase() : 'ORGANIZER_ADMIN';
@@ -102,10 +104,10 @@ async function register(req, res, next) {
     const passwordHash = await bcrypt.hash(password, BCRYPT_ROUNDS);
 
     const inserted = await query(
-      `INSERT INTO users (full_name, email, password_hash, role)
-       VALUES ($1, $2, $3, $4)
-       RETURNING id, full_name, email, role, created_at`,
-      [fullName, email, passwordHash, role]
+      `INSERT INTO users (full_name, organization_name, email, password_hash, role)
+       VALUES ($1, $2, $3, $4, $5)
+       RETURNING id, full_name, organization_name, email, role, created_at`,
+      [fullName, organizationName, email, passwordHash, role]
     );
 
     const user = inserted.rows[0];
@@ -133,7 +135,7 @@ async function login(req, res, next) {
     }
 
     const result = await query(
-      `SELECT id, full_name, email, password_hash, role, created_at
+      `SELECT id, full_name, organization_name, email, password_hash, role, created_at
        FROM users
        WHERE LOWER(email) = LOWER($1)`,
       [email]
@@ -184,7 +186,7 @@ function logout(req, res) {
 async function me(req, res, next) {
   try {
     const result = await query(
-      `SELECT id, full_name, email, role, created_at
+      `SELECT id, full_name, organization_name, email, role, created_at
        FROM users
        WHERE id = $1`,
       [req.user.id]

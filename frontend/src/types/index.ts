@@ -12,6 +12,7 @@ export interface HealthResponse {
 export interface AuthUser {
   id: string;
   fullName: string;
+  organizationName?: string;
   email: string;
   role: UserRole;
   permissions?: string[];

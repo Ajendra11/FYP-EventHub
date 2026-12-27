@@ -16,6 +16,7 @@ async function parseResponse<T>(res: Response): Promise<T> {
 
 export async function registerUser(payload: {
   fullName: string;
+  organizationName?: string;
   email: string;
   password: string;
   role: UserRole;
