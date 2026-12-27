@@ -161,9 +161,6 @@ export function AppShell({ breadcrumb, children }: AppShellProps) {
               <p className="text-base font-bold tracking-tight text-zinc-900">
                 EventHub
               </p>
-              <p className="text-[11px] text-zinc-500">
-                Every Event. One Platform.
-              </p>
             </div>
           </Link>
 

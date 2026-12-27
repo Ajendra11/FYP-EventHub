@@ -37,10 +37,7 @@ export default function LoginPage() {
               <path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4" />
             </svg>
           </div>
-          <div>
-            <p className="text-sm font-bold text-zinc-900">EventHub</p>
-            <p className="text-[11px] text-zinc-500">Every Event. One Platform.</p>
-          </div>
+          <p className="text-base font-bold text-zinc-900">EventHub</p>
         </div>
         <h1 className="mt-6 text-2xl font-bold text-zinc-900">Sign in</h1>
         <p className="mt-1 text-sm text-zinc-500">
