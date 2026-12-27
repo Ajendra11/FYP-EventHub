@@ -1,5 +1,6 @@
 const jwt = require('jsonwebtoken');
 const env = require('../config/env');
+const { hasPermission } = require('../config/roles');
 
 function requireAuth(req, res, next) {
   const token = req.cookies?.[env.authCookieName];
@@ -40,7 +41,35 @@ function requireRole(...allowedRoles) {
     if (!allowedRoles.includes(req.user.role)) {
       return res.status(403).json({
         status: 'error',
-        message: 'Insufficient permissions for this action',
+        message: 'Forbidden: your role does not have access to this resource',
+        requiredRoles: allowedRoles,
+        currentRole: req.user.role,
+      });
+    }
+
+    return next();
+  };
+}
+
+function requirePermission(...requiredPermissions) {
+  return (req, res, next) => {
+    if (!req.user) {
+      return res.status(401).json({
+        status: 'error',
+        message: 'Authentication required',
+      });
+    }
+
+    const missing = requiredPermissions.filter(
+      (perm) => !hasPermission(req.user.role, perm)
+    );
+
+    if (missing.length > 0) {
+      return res.status(403).json({
+        status: 'error',
+        message: 'Forbidden: missing required permissions',
+        missingPermissions: missing,
+        currentRole: req.user.role,
       });
     }
 
@@ -51,4 +80,5 @@ function requireRole(...allowedRoles) {
 module.exports = {
   requireAuth,
   requireRole,
+  requirePermission,
 };

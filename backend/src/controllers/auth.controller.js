@@ -2,8 +2,8 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { query } = require('../config/db');
 const env = require('../config/env');
+const { ALLOWED_ROLES, getRolePermissions } = require('../config/roles');
 
-const ALLOWED_ROLES = ['ORGANIZER_ADMIN', 'EVENT_COORDINATOR', 'FINANCE'];
 const BCRYPT_ROUNDS = 12;
 
 function parseExpiresInMs(expiresIn) {
@@ -47,6 +47,7 @@ function sanitizeUser(row) {
     fullName: row.full_name,
     email: row.email,
     role: row.role,
+    permissions: getRolePermissions(row.role),
     createdAt: row.created_at,
   };
 }
