@@ -31,7 +31,7 @@ export default function LoginPage() {
     <main className="flex min-h-screen items-center justify-center bg-[#FAFAFA] px-4">
       <div className="w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-8">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-900 text-white">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-600 text-white">
             <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <rect x="3" y="4" width="18" height="17" rx="2.5" />
               <path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4" />
@@ -85,7 +85,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-xl bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-zinc-800 disabled:opacity-50"
+            className="w-full rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-700 disabled:opacity-50"
           >
             {submitting ? "Signing in..." : "Sign in"}
           </button>

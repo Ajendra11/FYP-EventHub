@@ -48,7 +48,7 @@ const INITIAL_NOTIFICATIONS = [
 ];
 
 function NavIcon({ name, active }: { name: string; active: boolean }) {
-  const stroke = active ? "#111111" : "#71717A";
+  const stroke = active ? "#0F766E" : "#64748B";
   const cls = "h-4 w-4 shrink-0";
 
   switch (name) {
@@ -139,13 +139,13 @@ export function AppShell({ breadcrumb, children }: AppShellProps) {
   }, []);
 
   return (
-    <div className="flex min-h-screen bg-[#FAFAFA] text-[#111111]">
-      {/* Simple Light Sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col justify-between border-r border-zinc-200 bg-white px-4 py-5 lg:flex">
+    <div className="flex min-h-screen bg-[#F8FAFC] text-slate-900">
+      {/* Clean White & Teal Sidebar */}
+      <aside className="hidden w-64 shrink-0 flex-col justify-between border-r border-slate-200 bg-white px-4 py-5 lg:flex">
         <div>
           {/* Brand */}
           <Link href="/" className="flex items-center gap-3 px-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-900 text-white">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-600 text-white shadow-xs shadow-teal-600/20">
               <svg
                 className="h-4.5 w-4.5"
                 viewBox="0 0 24 24"
@@ -221,16 +221,16 @@ export function AppShell({ breadcrumb, children }: AppShellProps) {
                       }}
                       className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left transition ${
                         selected
-                          ? "bg-zinc-100 text-zinc-900"
-                          : "text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900"
+                          ? "bg-teal-50 text-teal-800"
+                          : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                       }`}
                     >
                       <div>
                         <p className="text-xs font-semibold">{ws.name}</p>
-                        <p className="text-[10px] text-zinc-500">{ws.plan}</p>
+                        <p className="text-[10px] text-slate-500">{ws.plan}</p>
                       </div>
                       {selected && (
-                        <span className="h-1.5 w-1.5 rounded-full bg-zinc-900" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-teal-600" />
                       )}
                     </button>
                   );
@@ -257,8 +257,8 @@ export function AppShell({ breadcrumb, children }: AppShellProps) {
                     href={item.href}
                     className={`flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
                       isActive
-                        ? "bg-zinc-100 text-zinc-950"
-                        : "text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900"
+                        ? "bg-teal-50 text-teal-800"
+                        : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                     }`}
                   >
                     <span className="flex items-center gap-3">
@@ -266,7 +266,7 @@ export function AppShell({ breadcrumb, children }: AppShellProps) {
                       {item.label}
                     </span>
                     {isActive && (
-                      <span className="h-1.5 w-1.5 rounded-full bg-zinc-900" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-teal-600" />
                     )}
                   </Link>
                 );
@@ -294,7 +294,7 @@ export function AppShell({ breadcrumb, children }: AppShellProps) {
           <div className="flex items-center gap-3">
             {/* Interactive Search Input */}
             <div className="relative hidden sm:block">
-              <div className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-sm text-zinc-500 focus-within:border-zinc-900 focus-within:bg-white">
+              <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm text-slate-500 focus-within:border-teal-600 focus-within:bg-white">
                 <svg
                   className="h-4 w-4 text-zinc-400"
                   viewBox="0 0 24 24"
@@ -343,7 +343,7 @@ export function AppShell({ breadcrumb, children }: AppShellProps) {
                           setSearchQuery("");
                           setSearchFocused(false);
                         }}
-                        className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-medium text-zinc-800 hover:bg-zinc-100"
+                        className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-medium text-slate-800 hover:bg-teal-50 hover:text-teal-800"
                       >
                         <span>{item.label}</span>
                         <span className="text-[10px] text-zinc-400">{item.href}</span>
@@ -373,7 +373,7 @@ export function AppShell({ breadcrumb, children }: AppShellProps) {
                   <path d="M13.73 21a2 2 0 0 1-3.46 0" />
                 </svg>
                 {unreadCount > 0 && (
-                  <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-zinc-900" />
+                  <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-teal-600" />
                 )}
               </button>
 
@@ -391,7 +391,7 @@ export function AppShell({ breadcrumb, children }: AppShellProps) {
                             prev.map((n) => ({ ...n, unread: false }))
                           )
                         }
-                        className="text-[11px] font-medium text-zinc-700 hover:underline"
+                        className="text-[11px] font-medium text-teal-700 hover:underline"
                       >
                         Mark all read
                       </button>
@@ -402,7 +402,7 @@ export function AppShell({ breadcrumb, children }: AppShellProps) {
                       <div
                         key={n.id}
                         className={`rounded-xl p-2.5 text-xs ${
-                          n.unread ? "bg-zinc-100" : "bg-zinc-50"
+                          n.unread ? "bg-teal-50" : "bg-slate-50"
                         }`}
                       >
                         <p className="font-semibold text-zinc-900">{n.title}</p>

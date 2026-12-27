@@ -61,7 +61,7 @@ export default function Home() {
 
         <Link
           href="/analytics"
-          className="inline-flex items-center gap-2 rounded-xl bg-zinc-900 px-4 py-2 text-sm font-semibold text-white hover:bg-zinc-800"
+          className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700"
         >
           View Analytics
         </Link>
@@ -86,7 +86,7 @@ export default function Home() {
         </div>
         <div className="rounded-2xl border border-zinc-200 bg-white p-5">
           <p className="text-xs font-medium text-zinc-500">System Status</p>
-          <p className="mt-2 text-3xl font-bold text-zinc-900">Ready</p>
+          <p className="mt-2 text-3xl font-bold text-teal-700">Ready</p>
           <p className="mt-1 text-xs text-zinc-500">RBAC &amp; PostgreSQL connected</p>
         </div>
       </section>
@@ -101,10 +101,10 @@ export default function Home() {
             <Link
               key={mod.code}
               href={mod.href}
-              className="group rounded-2xl border border-zinc-200 bg-white p-5 transition hover:border-zinc-400"
+              className="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-teal-500/50"
             >
               <div className="flex items-center justify-between">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-100 text-xs font-bold text-zinc-800">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-teal-50 text-xs font-bold text-teal-700">
                   {mod.code}
                 </span>
                 <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-[11px] font-medium text-zinc-600">

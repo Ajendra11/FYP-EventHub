@@ -19,10 +19,10 @@ const ARRIVAL_SERIES = [
 ];
 
 const FUNNEL_STEPS = [
-  { label: "Invited", value: 272, max: 272, color: "bg-zinc-900" },
-  { label: "Confirmed", value: 220, max: 272, color: "bg-zinc-700" },
-  { label: "Checked in", value: 190, max: 272, color: "bg-zinc-500" },
-  { label: "Survey responses", value: 108, max: 272, color: "bg-zinc-400" },
+  { label: "Invited", value: 272, max: 272, color: "bg-teal-600" },
+  { label: "Confirmed", value: 220, max: 272, color: "bg-teal-500" },
+  { label: "Checked in", value: 190, max: 272, color: "bg-teal-400" },
+  { label: "Survey responses", value: 108, max: 272, color: "bg-teal-300" },
 ];
 
 const GUEST_GROUPS = [
@@ -106,7 +106,7 @@ export default function AnalyticsPage() {
           <button
             type="button"
             onClick={() => downloadCsv(selectedEvent)}
-            className="inline-flex items-center gap-2 rounded-xl bg-zinc-900 px-4 py-2 text-sm font-semibold text-white hover:bg-zinc-800"
+            className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700"
           >
             <svg
               className="h-4 w-4"
@@ -128,7 +128,7 @@ export default function AnalyticsPage() {
       <section className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <div className="rounded-2xl border border-zinc-200 bg-white p-5">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-100 text-zinc-700">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-50 text-teal-700">
               <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                 <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
                 <circle cx="9" cy="7" r="4" />
@@ -143,7 +143,7 @@ export default function AnalyticsPage() {
 
         <div className="rounded-2xl border border-zinc-200 bg-white p-5">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-100 text-zinc-700">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-50 text-teal-700">
               <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <polyline points="20 6 9 17 4 12" />
               </svg>
@@ -156,7 +156,7 @@ export default function AnalyticsPage() {
 
         <div className="rounded-2xl border border-zinc-200 bg-white p-5">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-100 text-zinc-700">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-50 text-teal-700">
               <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                 <rect x="2" y="5" width="20" height="14" rx="2" />
                 <line x1="2" y1="10" x2="22" y2="10" />
@@ -170,7 +170,7 @@ export default function AnalyticsPage() {
 
         <div className="rounded-2xl border border-zinc-200 bg-white p-5">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-100 text-zinc-700">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-50 text-teal-700">
               <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
                 <polyline points="17 6 23 6 23 12" />
@@ -232,10 +232,10 @@ export default function AnalyticsPage() {
                         style={{ height: `${heightPct}%` }}
                         className={`w-full rounded-t-lg transition-all ${
                           slot.peak
-                            ? "bg-zinc-900"
+                            ? "bg-teal-600"
                             : slot.count >= 40
-                              ? "bg-zinc-500"
-                              : "bg-zinc-300"
+                              ? "bg-teal-400"
+                              : "bg-teal-200"
                         }`}
                       />
                     </div>
@@ -253,7 +253,7 @@ export default function AnalyticsPage() {
             </div>
           </div>
 
-          <div className="mt-5 flex items-center gap-2 rounded-xl bg-zinc-100 px-4 py-2.5 text-xs font-medium text-zinc-800">
+          <div className="mt-5 flex items-center gap-2 rounded-xl bg-teal-50 px-4 py-2.5 text-xs font-medium text-teal-800">
             <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
               <polyline points="17 6 23 6 23 12" />
@@ -345,7 +345,7 @@ export default function AnalyticsPage() {
                   <td className="px-6 py-4 text-zinc-600">{row.invited}</td>
                   <td className="px-6 py-4 text-zinc-600">{row.confirmed}</td>
                   <td className="px-6 py-4 text-zinc-600">{row.attended}</td>
-                  <td className="px-6 py-4 font-semibold text-zinc-900">
+                  <td className="px-6 py-4 font-semibold text-teal-700">
                     {row.rate}
                   </td>
                   <td className="px-6 py-4 text-zinc-600">{row.satisfaction}</td>

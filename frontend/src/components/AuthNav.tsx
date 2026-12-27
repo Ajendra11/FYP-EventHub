@@ -38,7 +38,7 @@ export function AuthNav() {
       <div className="flex items-center gap-2.5">
         <div className="hidden text-right sm:block">
           <p className="text-xs font-semibold text-zinc-900">{user.fullName}</p>
-          <p className="text-[10px] font-medium text-zinc-500">{user.role}</p>
+          <p className="text-[10px] font-medium text-teal-700">{user.role}</p>
         </div>
         <button
           type="button"
@@ -61,7 +61,7 @@ export function AuthNav() {
       </Link>
       <Link
         href="/register"
-        className="rounded-xl bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-zinc-800"
+        className="rounded-xl bg-teal-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-teal-700"
       >
         Register
       </Link>
