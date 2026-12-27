@@ -139,7 +139,7 @@ export function AppShell({ breadcrumb, children }: AppShellProps) {
   }, []);
 
   return (
-    <div className="flex min-h-screen bg-[#F8FAFC] text-slate-900">
+    <div className="flex min-h-screen w-full max-w-full overflow-x-hidden bg-[#F8FAFC] text-slate-900">
       {/* Clean White & Teal Sidebar */}
       <aside className="hidden w-64 shrink-0 flex-col justify-between border-r border-slate-200 bg-white px-4 py-5 lg:flex">
         <div>
@@ -281,11 +281,11 @@ export function AppShell({ breadcrumb, children }: AppShellProps) {
       {/* Main Column */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top Bar */}
-        <header className="flex h-16 shrink-0 items-center justify-between border-b border-zinc-200 bg-white px-6 lg:px-8">
-          <div className="flex items-center gap-2 text-sm">
-            <span className="text-zinc-400">{workspace.name}</span>
-            <span className="text-zinc-300">/</span>
-            <span className="font-semibold text-zinc-900">{breadcrumb}</span>
+        <header className="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-zinc-200 bg-white px-4 sm:px-6 lg:px-8">
+          <div className="flex min-w-0 items-center gap-2 text-sm">
+            <span className="truncate text-zinc-400">{workspace.name}</span>
+            <span className="shrink-0 text-zinc-300">/</span>
+            <span className="truncate font-semibold text-zinc-900">{breadcrumb}</span>
           </div>
 
           <div className="flex items-center gap-3">
@@ -416,7 +416,7 @@ export function AppShell({ breadcrumb, children }: AppShellProps) {
         </header>
 
         {/* Page Body */}
-        <main className="flex-1 px-6 py-7 lg:px-8">{children}</main>
+        <main className="min-w-0 flex-1 overflow-x-hidden px-4 py-7 sm:px-6 lg:px-8">{children}</main>
       </div>
     </div>
   );

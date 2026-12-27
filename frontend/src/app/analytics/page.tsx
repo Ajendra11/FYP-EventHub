@@ -225,7 +225,7 @@ export default function AnalyticsPage() {
                   return (
                     <div
                       key={slot.time}
-                      className="relative z-10 flex h-full w-10 flex-col items-center justify-end sm:w-12"
+                      className="relative z-10 flex h-full w-full max-w-12 flex-1 flex-col items-center justify-end px-1"
                       title={`${slot.time}: ${slot.count} check-ins`}
                     >
                       <div
@@ -243,9 +243,9 @@ export default function AnalyticsPage() {
                 })}
               </div>
 
-              <div className="mt-2.5 flex justify-around px-2 text-[11px] text-zinc-500">
+              <div className="mt-2.5 flex justify-around px-2 text-[10px] text-zinc-500 sm:text-[11px]">
                 {ARRIVAL_SERIES.map((slot) => (
-                  <span key={slot.time} className="w-14 text-center">
+                  <span key={slot.time} className="flex-1 truncate text-center">
                     {slot.time}
                   </span>
                 ))}
