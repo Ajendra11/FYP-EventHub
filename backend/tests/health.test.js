@@ -1,6 +1,11 @@
-const test = require('node:test');
+const { test, after } = require('node:test');
 const assert = require('node:assert/strict');
 const app = require('../src/app');
+const { closePool } = require('../src/config/db');
+
+after(async () => {
+  await closePool();
+});
 
 test('GET /api/health returns 200 and service metadata', async () => {
   const server = app.listen(0);
@@ -13,6 +18,7 @@ test('GET /api/health returns 200 and service metadata', async () => {
     assert.equal(res.status, 200);
     assert.equal(body.status, 'ok');
     assert.equal(body.service, 'eventhub-api');
+    assert.ok(['connected', 'disconnected'].includes(body.database));
     assert.equal(typeof body.timestamp, 'string');
     assert.equal(typeof body.uptime, 'number');
   } finally {

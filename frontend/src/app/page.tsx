@@ -1,4 +1,5 @@
 import { ApiStatusBadge } from "@/components/ApiStatusBadge";
+import { AuthNav } from "@/components/AuthNav";
 import { env } from "@/lib/env";
 
 const MODULES = [
@@ -47,7 +48,10 @@ export default function Home() {
               {env.appName}
             </h1>
           </div>
-          <ApiStatusBadge />
+          <div className="flex flex-wrap items-center gap-3">
+            <ApiStatusBadge />
+            <AuthNav />
+          </div>
         </header>
 
         <section className="mt-10">
