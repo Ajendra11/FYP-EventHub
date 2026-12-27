@@ -35,14 +35,15 @@ export function AuthNav() {
 
   if (user) {
     return (
-      <div className="flex items-center gap-3">
-        <span className="text-xs text-slate-600">
-          <strong className="text-slate-900">{user.fullName}</strong> ({user.role})
-        </span>
+      <div className="flex items-center gap-2.5">
+        <div className="hidden text-right sm:block">
+          <p className="text-xs font-semibold text-[#111322]">{user.fullName}</p>
+          <p className="text-[10px] font-medium text-[#5445EB]">{user.role}</p>
+        </div>
         <button
           type="button"
           onClick={handleLogout}
-          className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
+          className="rounded-xl border border-[#E2E5EF] bg-white px-3 py-1.5 text-xs font-medium text-[#373B53] hover:bg-[#F7F8FC]"
         >
           Log out
         </button>
@@ -54,13 +55,13 @@ export function AuthNav() {
     <div className="flex items-center gap-2">
       <Link
         href="/login"
-        className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
+        className="rounded-xl border border-[#E2E5EF] bg-white px-3 py-1.5 text-xs font-medium text-[#373B53] hover:bg-[#F7F8FC]"
       >
         Sign in
       </Link>
       <Link
         href="/register"
-        className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-700"
+        className="rounded-xl bg-[#5445EB] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#4636DB]"
       >
         Register
       </Link>

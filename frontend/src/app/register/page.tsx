@@ -31,13 +31,22 @@ export default function RegisterPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-xs">
-        <p className="text-xs font-semibold uppercase tracking-widest text-indigo-600">
-          EventHub
-        </p>
-        <h1 className="mt-1 text-2xl font-bold text-slate-900">Create account</h1>
-        <p className="mt-1 text-sm text-slate-600">
+    <main className="flex min-h-screen items-center justify-center bg-[#F7F8FC] px-4">
+      <div className="w-full max-w-md rounded-2xl border border-[#EAECF2] bg-white p-8 shadow-sm">
+        <div className="flex items-center gap-3">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#6355F6] to-[#4F3EE8] text-white">
+            <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <rect x="3" y="4" width="18" height="17" rx="2.5" />
+              <path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4" />
+            </svg>
+          </div>
+          <div>
+            <p className="text-sm font-bold text-[#111322]">EventHub</p>
+            <p className="text-[11px] text-[#7D8299]">Every Event. One Platform.</p>
+          </div>
+        </div>
+        <h1 className="mt-6 text-2xl font-bold text-[#111322]">Create account</h1>
+        <p className="mt-1 text-sm text-[#6E738B]">
           Set up an authorised EventHub user account.
         </p>
 
@@ -110,7 +119,7 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+            className="w-full rounded-xl bg-[#5445EB] px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-[#5445EB]/25 hover:bg-[#4636DB] disabled:opacity-50"
           >
             {submitting ? "Creating account..." : "Create account"}
           </button>
