@@ -37,13 +37,13 @@ export function AuthNav() {
     return (
       <div className="flex items-center gap-2.5">
         <div className="hidden text-right sm:block">
-          <p className="text-xs font-semibold text-[#111322]">{user.fullName}</p>
-          <p className="text-[10px] font-medium text-[#5445EB]">{user.role}</p>
+          <p className="text-xs font-semibold text-zinc-900">{user.fullName}</p>
+          <p className="text-[10px] font-medium text-zinc-500">{user.role}</p>
         </div>
         <button
           type="button"
           onClick={handleLogout}
-          className="rounded-xl border border-[#E2E5EF] bg-white px-3 py-1.5 text-xs font-medium text-[#373B53] hover:bg-[#F7F8FC]"
+          className="rounded-xl border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50"
         >
           Log out
         </button>
@@ -55,13 +55,13 @@ export function AuthNav() {
     <div className="flex items-center gap-2">
       <Link
         href="/login"
-        className="rounded-xl border border-[#E2E5EF] bg-white px-3 py-1.5 text-xs font-medium text-[#373B53] hover:bg-[#F7F8FC]"
+        className="rounded-xl border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50"
       >
         Sign in
       </Link>
       <Link
         href="/register"
-        className="rounded-xl bg-[#5445EB] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#4636DB]"
+        className="rounded-xl bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-zinc-800"
       >
         Register
       </Link>
