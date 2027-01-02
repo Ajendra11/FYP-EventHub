@@ -4,7 +4,7 @@
 
 Final Year Project — *Project and Professionalism (6CS007)*  
 University of Wolverhampton / Herald College Kathmandu  
-**Author:** Ajendra Rai (Student ID: `2501936`, Group: `L5CG7`)  
+**Author:** Ajendra Rai (Student ID: `2501936`, Group: `L6CG7`)  
 **Supervisor:** Kaushal Kishor Mishra  
 **Reader:** Shiv Kumar Yadav
 
